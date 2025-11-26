@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Practical English – Витрина материалов</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    .rub { display:none; }
+    :root {
+      --bg: #f5f7fb;
+      --card-bg: #ffffff;
+      --accent: #3b82f6;
+      --accent-dark: #1d4ed8;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border-soft: #e5e7eb;
+      --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.1);
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #eef2ff, #f9fafb);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      font-size: clamp(1.9rem, 2.4vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, 0.08);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    .product-image-wrapper {
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #e5e7eb;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      background: rgba(59, 130, 246, 0.09);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-short {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+      min-height: 2.8em;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      gap: 10px;
+    }
+
+    .product-price {
+      font-weight: 800;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .product-price span {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease,
+        box-shadow 0.15s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent-dark);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 22px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: hidden;
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-right: 16px;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+      color: var(--text-muted);
+    }
+
+    .modal-close:hover {
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px 20px 18px;
+    }
+
+    @media (max-width: 720px) {
+      .modal-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .modal-carousel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .carousel-main {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #e5e7eb;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-control {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      border: none;
+      background: rgba(15, 23, 42, 0.52);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .carousel-control:hover {
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .carousel-control.prev {
+      left: 8px;
+    }
+
+    .carousel-control.next {
+      right: 8px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #d1d5db;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .carousel-dot.active {
+      background: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .modal-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.93rem;
+    }
+
+    .modal-description {
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .modal-price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent-dark);
+    }
+
+    .modal-price span {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 0 20px 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .product-details {
+      display: none;
+    }
+  .guide-highlight { color: #d62828; font-weight: 700; }
+    </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Готовые материалы по английскому
+      </div>
+      <h1>Practical English – гайды и уроки</h1>
+      <p>
+        Материалы и занятия по английскому — быстро, удобно, эффективно</p>
+      <div style="max-width:400px;margin:16px auto 0;">
+        <input id="searchInput" type="text" placeholder="Поиск по товарам..." style="width:100%;padding:10px 14px;border:1px solid #ccc;border-radius:12px;font-size:0.9rem;">
+      </div>
+    </header>
+
+    <main>
+      <section class="products-grid">
+        <article class="product-card">
+          <div class="product-image-wrapper">
+            <div style="font-size:72px;">✈️</div>
+          </div>
+          <div class="product-tag"><span class="guide-highlight">ГАЙД</span> • Travel • A1–B1</div>
+          <h3 class="product-title">Easy English for Travel</h3>
+          <p class="product-short">Общение в аэропорту, отеле, магазине, ресторане и у врача.</p>
+          <div class="product-meta">
+            <div class="product-price">499P</div>
+            <button class="btn btn-primary buy-btn" type="button" onclick="window.open('https://vk.com/club228361864','_blank')">Купить</button>
+          </div>
+          <div class="product-details">
+            <div class="carousel-images">
+              <img src="https://via.placeholder.com/800x600.png?text=Travel+Guide+1" alt="Guide preview 1" />
+            </div>
+            <p class="full-description">Полный гайд со всеми фразами, диалогами и полезными выражениями для путешествий.</p>
+            <a class="product-buy-link" href="#" target="_blank" rel="noopener">Оплатить Easy English for Travel</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image-wrapper">
+            <div style="font-size:72px;">💬</div>
+          </div>
+          <div class="product-tag"><span class="guide-highlight">ГАЙД</span> • Idioms • B1–B2</div>
+          <h3 class="product-title">Современные идиомы английского языка</h3>
+          <p class="product-short">Гайд по самым актуальным современным идиомам с примерами.</p>
+          <div class="product-meta">
+            <div class="product-price">699P</div>
+            <button class="btn btn-primary buy-btn" type="button" onclick="window.open('https://vk.com/club228361864','_blank')">Купить</button>
+          </div>
+          <div class="product-details">
+            <div class="carousel-images">
+              <img src="https://via.placeholder.com/800x600.png?text=Idioms+Guide+1" alt="Idioms preview 1" />
+            </div>
+            <p class="full-description">Подборка самых употребляемых идиом, примеры из реальной речи, пояснения и ситуации.</p>
+            <a class="product-buy-link" href="#" target="_blank" rel="noopener">Оплатить гайд по идиомам</a>
+          </div>
+        </article>
+              
+        <!-- Новый продукт: Базовый английский для работы -->
+        <article class="product-card">
+          <div class="product-image-wrapper">
+            <div style="font-size:72px;">💼</div>
+          </div>
+          <div class="product-tag"><span class="guide-highlight">ГАЙД</span> • Work • A1–B1</div>
+          <h3 class="product-title">Базовый английский для работы</h3>
+          <p class="product-short">Основные фразы, письма, общение с коллегами и клиентами.</p>
+          <div class="product-meta">
+            <div class="product-price">699P</div>
+            <button class="btn btn-primary buy-btn" type="button" onclick="window.open('https://vk.com/club228361864','_blank')">Купить</button>
+          </div>
+          <div class="product-details">
+            <div class="carousel-images">
+              <img src="https://via.placeholder.com/800x600.png?text=Work+Guide+1" alt="Work preview 1" />
+            </div>
+            <p class="full-description">Гайд, включающий базовые фразы, шаблоны писем и речевые модели для работы.</p>
+            <a class="product-buy-link" href="#" target="_blank" rel="noopener">Оплатить гайд</a>
+          </div>
+        </article>
+
+        <!-- Новый продукт: Английский для работы — телефон -->
+        <article class="product-card">
+          <div class="product-image-wrapper">
+            <div style="font-size:72px;">📞</div>
+          </div>
+          <div class="product-tag"><span class="guide-highlight">ГАЙД</span> • Work • A2–B2</div>
+          <h3 class="product-title">Английский для работы: общение по телефону</h3>
+          <p class="product-short">Все фразы для рабочих звонков: приём, перевод, уточнения.</p>
+          <div class="product-meta">
+            <div class="product-price">699P</div>
+            <button class="btn btn-primary buy-btn" type="button" onclick="window.open('https://vk.com/club228361864','_blank')">Купить</button>
+          </div>
+          <div class="product-details">
+            <div class="carousel-images">
+              <img src="https://via.placeholder.com/800x600.png?text=Phone+Guide+1" alt="Phone guide preview" />
+            </div>
+            <p class="full-description">Подробный гайд по телефонному общению на работе с фразами и ситуациями.</p>
+            <a class="product-buy-link" href="#" target="_blank" rel="noopener">Оплатить телефонный гайд</a>
+          </div>
+        </article>
+
+        <!-- Уроки для детей 7–10 -->
+        <article class="product-card">
+          <div class="product-image-wrapper">
+            <div style="font-size:72px;">🧸</div>
+          </div>
+          <div class="product-tag"><span class="guide-highlight">УРОКИ</span> • Kids • 7–10</div>
+          <h3 class="product-title">Английский для детей 7–10 лет</h3>
+          <p class="product-short">Группа до 6 человек, 8 занятий по 60 минут.</p>
+          <div class="product-meta">
+            <div class="product-price">9000P</div>
+            <button class="btn btn-primary buy-btn" type="button" onclick="window.open('https://vk.com/club228361864','_blank')">Записаться</button>
+          </div>
+          <div class="product-details">
+            <p class="full-description">Весёлые и продуктивные уроки английского в малой группе для детей 7–10 лет.</p>
+            <a class="product-buy-link" href="#" target="_blank" rel="noopener">Записаться в группу</a>
+          </div>
+        </article>
+
+        <!-- Уроки для детей 11–18 -->
+        <article class="product-card">
+          <div class="product-image-wrapper">
+            <div style="font-size:72px;">🎒</div>
+          </div>
+          <div class="product-tag"><span class="guide-highlight">УРОКИ</span> • Teens • 11–18</div>
+          <h3 class="product-title">Английский для детей 11–18 лет</h3>
+          <p class="product-short">Группа до 6 человек, 8 занятий по 90 минут.</p>
+          <div class="product-meta">
+            <div class="product-price">12000P</div>
+            <button class="btn btn-primary buy-btn" type="button" onclick="window.open('https://vk.com/club228361864','_blank')">Записаться</button>
+          </div>
+          <div class="product-details">
+            <p class="full-description">Структурированные уроки, развитие грамматики, письма и разговорной речи.</p>
+            <a class="product-buy-link" href="#" target="_blank" rel="noopener">Записаться в группу</a>
+          </div>
+        </article>
+
+        <!-- Уроки для взрослых -->
+        <article class="product-card">
+          <div class="product-image-wrapper">
+            <div style="font-size:72px;">🎓</div>
+          </div>
+          <div class="product-tag"><span class="guide-highlight">УРОКИ</span> • Adults • Group</div>
+          <h3 class="product-title">Английский для взрослых</h3>
+          <p class="product-short">Группа до 6 человек, 8 занятий по 90 минут.</p>
+          <div class="product-meta">
+            <div class="product-price">12800P</div>
+            <button class="btn btn-primary buy-btn" type="button" onclick="window.open('https://vk.com/club228361864','_blank')">Записаться</button>
+          </div>
+          <div class="product-details">
+            <p class="full-description">Курс для взрослых: грамматика, разговорная практика, уверенность в речи.</p>
+            <a class="product-buy-link" href="#" target="_blank" rel="noopener">Записаться в группу</a>
+          </div>
+        </article>
+
+      </section>
+
+      <p class="hint">
+        👉 Чтобы добавить новый продукт, просто скопируйте весь блок
+        <code>&lt;article class="product-card"&gt;...&lt;/article&gt;</code>
+        и измените в нём данные.
+      </p>
+    <section style="margin-top:40px;font-size:0.8rem;color:#6b7280;text-align:center;line-height:1.4;">
+        <p>Настоящая страница является публичной офертой в соответствии с Гражданским кодексом РФ.</p>
+        <p>Оплата материалов означает согласие с условиями оферты и политикой возврата.</p>
+      </section>
+    </main>
+  </div>
+
+  
+
+        <div class="modal-info">
+          <p class="modal-description" id="modalDescription">
+            Здесь будет текст описания товара.
+          </p>
+
+          <p class="modal-price">
+            Цена: <span id="modalPrice">0P</span>
+            <span> / формат и детали</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-ghost modal-close" type="button">
+          Закрыть
+        </button>
+        <a id="modalBuyLink" href="#" class="btn btn-primary" target="_blank" rel="noopener">
+          Перейти к оплате
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+       = overlay.querySelectorAll(".modal-close");
+
+      let currentImages = [];
+      let currentIndex = 0;
+
+      function openModalFromCard(card) {
+        const titleEl = card.querySelector(".product-title");
+        const priceEl = card.querySelector(".product-price");
+        const details = card.querySelector(".product-details");
+        const mainImageEl = card.querySelector(".product-image");
+        const fullDescEl = details?.querySelector(".full-description");
+        const buyLinkEl = details?.querySelector(".product-buy-link");
+
+        const imageEls =
+          details?.querySelectorAll(".carousel-images img") || [];
+
+        currentImages = Array.from(imageEls).map((img) => img.src);
+
+        if (!currentImages.length && mainImageEl) {
+          currentImages = [mainImageEl.src];
+        }
+
+        currentIndex = 0;
+
+        modalTitle.textContent = titleEl ? titleEl.textContent : "Product";
+        modalPrice.textContent = priceEl
+          ? priceEl.childNodes[0].textContent.trim()
+          : "—";
+
+        modalDescription.textContent = fullDescEl
+          ? fullDescEl.textContent
+          : "";
+
+        if (buyLinkEl && buyLinkEl.href) {
+          modalBuyLink.href = buyLinkEl.href;
+        } else {
+          modalBuyLink.href = "#";
+        }
+
+        updateCarousel();
+        overlay.classList.add("active");
+      }
+
+      function updateCarousel() {
+        if (!currentImages.length) return;
+
+        modalImage.src = currentImages[currentIndex];
+
+        carouselDots.innerHTML = "";
+        currentImages.forEach((_, idx) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "carousel-dot" + (idx === currentIndex ? " active" : "");
+          dot.addEventListener("click", () => {
+            currentIndex = idx;
+            updateCarousel();
+          });
+          carouselDots.appendChild(dot);
+        });
+      }
+
+      function showPrev() {
+        if (!currentImages.length) return;
+        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+        updateCarousel();
+      }
+
+      function showNext() {
+        if (!currentImages.length) return;
+        currentIndex = (currentIndex + 1) % currentImages.length;
+        updateCarousel();
+      }
+
+      function closeModal() {
+        overlay.classList.remove("active");
+      }
+
+      document.querySelectorAll(".buy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.location.href = "https://vk.com/club228361864";
+        });
+      });
+
+      .forEach((btn) => {
+        btn.addEventListener("click", closeModal);
+      });
+
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && overlay.classList.contains("active")) {
+          closeModal();
+        }
+      });
+    })();
+    document.getElementById('searchInput').addEventListener('input', function(){
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('.product-card').forEach(card =>{
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+</script>
+</body>
+</html>
